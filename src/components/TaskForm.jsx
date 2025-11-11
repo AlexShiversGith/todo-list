@@ -1,10 +1,13 @@
+import { useState } from "react"
+
 const TaskForm = () => {
+  const [formValue, setFormValue] = useState('Enter task')
+
   return (
     <form action="" className="task-form">
       <input 
         type="text" 
-        value={''} 
-        placeholder="task title"
+        placeholder="Enter task"
         required  
       />
       <select name="" id="" value={''}>
