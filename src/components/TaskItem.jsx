@@ -1,17 +1,17 @@
-const TaskItem = ({task}) => {
-  const {title, priority, deadLine, id} = task
+const TaskItem = ({task, deleteTask, completeTask}) => {
+  const {title, priority, deadLine, id, completed} = task
 
   return (
-    <li className="task-item">
+    <li className={`task-item ${priority.toLowerCase()}`}>
       <div className="task-info">
         <div>{title} <strong>{priority}</strong></div>
         <div className="task-deadline">Due: {new Date(deadLine).toLocaleString()}</div>
       </div>
       <div className="task-buttons">
-        <button className="complete-button">
+        {!completed && <button className="complete-button" onClick={() => completeTask(id)}>
           Complete
-        </button>
-        <button className="delete-button">
+        </button>}
+        <button className="delete-button" onClick={() => deleteTask(id)}>
           Delete
         </button>
       </div>

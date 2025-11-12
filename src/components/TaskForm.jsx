@@ -3,7 +3,7 @@ import { useState } from "react"
 const TaskForm = ({taskArr, setTaskArr}) => {
   const [inputValue, setInputValue] = useState('')
   const [priority, setPriority] = useState('Low')
-  const [deadLine, setDeadLine] = useState(null)
+  const [deadLine, setDeadLine] = useState('')
   
   const submitForm = (e) => {
     e.preventDefault()

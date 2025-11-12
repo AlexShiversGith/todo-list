@@ -22,6 +22,14 @@ function App() {
     }))
   }
 
+  const deleteTask = (id) => {
+    setTaskArr(taskArr.filter(task => task.id !== id))
+  }
+
+  const completeTask = (id) => {
+    setTaskArr(taskArr.map(task => task.id === id && {...task, completed: true}))
+  }
+
   return <div className="app">
     <div className="task-container">
       <h1>Todo-list with Priority</h1>
@@ -44,13 +52,20 @@ function App() {
           By Priority
         </button>
       </div>
-        {openSection.taskList && <TaskList activeTasks={activeTasks}/>}
+        {openSection.taskList && <TaskList 
+          activeTasks={activeTasks}
+          deleteTask={deleteTask}
+          completeTask={completeTask}  
+        />}
     </div>
     <div className="completed-task-container">
       <h2>Completed Tasks</h2>
       <button className={`close-button ${openSection.completedTasks ? 'open' : 'close'}`}
       onClick={() => toggleSection('completedTasks')}>+</button>
-        {openSection.completedTasks && <CompletedTaskList completedTasks={completedTasks}/>}
+        {openSection.completedTasks && <CompletedTaskList 
+          completedTasks={completedTasks}
+          deleteTask={deleteTask}
+        />}
     </div>
     <Footer />
   </div>;
