@@ -5,6 +5,7 @@ import TaskForm from "./components/TaskForm";
 import TaskList from "./components/TaskList";
 
 function App() {
+  const [taskArr, setTaskArr] = useState([])
   const [openSection, setOpenSection] = useState({
     taskForm: true,
     taskList: true,
@@ -23,7 +24,10 @@ function App() {
       <h1>Todo-list with Priority</h1>
       <button className={`close-button ${openSection.taskForm ? 'open' : 'close'}`}
       onClick={() => toggleSection('taskForm')}>+</button>
-      {openSection.taskForm && <TaskForm/>}
+      {openSection.taskForm && <TaskForm  
+        taskArr = {taskArr} 
+        setTaskArr = {setTaskArr}
+      />}
     </div>
     <div className="task-container">
       <h2>Tasks</h2>
