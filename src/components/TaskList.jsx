@@ -1,9 +1,10 @@
 import TaskItem from "./TaskItem"
 
-const TaskList = () => {
+const TaskList = ({activeTasks}) => {
+  console.log()
   return (
     <ul className="task-list">
-      <TaskItem/>
+      {activeTasks.map(task => <TaskItem task={task}/>)}
     </ul>
   )
 }

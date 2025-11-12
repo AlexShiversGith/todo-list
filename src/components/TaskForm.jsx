@@ -18,7 +18,6 @@ const TaskForm = ({taskArr, setTaskArr}) => {
       setInputValue('')
       setDeadLine('')
     }
-    console.log(taskArr);
   }
 
   return (

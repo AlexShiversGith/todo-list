@@ -12,6 +12,9 @@ function App() {
     completedTasks: true
   })
 
+  const activeTasks = taskArr.filter(task => task.completed === false)
+  const completedTasks = taskArr.filter(task => task.completed === true)
+
   const toggleSection = (section) => {
     setOpenSection((prev) => ({
       ...prev,
@@ -41,13 +44,13 @@ function App() {
           By Priority
         </button>
       </div>
-        {openSection.taskList && <TaskList/>}
+        {openSection.taskList && <TaskList activeTasks={activeTasks}/>}
     </div>
     <div className="completed-task-container">
       <h2>Completed Tasks</h2>
       <button className={`close-button ${openSection.completedTasks ? 'open' : 'close'}`}
       onClick={() => toggleSection('completedTasks')}>+</button>
-        {openSection.completedTasks && <CompletedTaskList/>}
+        {openSection.completedTasks && <CompletedTaskList completedTasks={completedTasks}/>}
     </div>
     <Footer />
   </div>;

@@ -1,9 +1,9 @@
 import TaskItem from "./TaskItem"
 
-const CompletedTaskList = (props) => {
+const CompletedTaskList = ({completedTasks}) => {
   return (
     <ul className="completed-task-list">
-      <TaskItem />
+      {completedTasks.map(task => <TaskItem task={task}/>)}
     </ul>
   )
 }
