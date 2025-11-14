@@ -11,6 +11,8 @@ function App() {
     taskList: true,
     completedTasks: true
   })
+  const [sortType, setSortType] = useState('date')
+  const [sortOrder, setSortOrder] = useState('asc')
 
   const activeTasks = taskArr.filter(task => task.completed === false)
   const completedTasks = taskArr.filter(task => task.completed === true)
@@ -30,6 +32,28 @@ function App() {
     setTaskArr(taskArr.map(task => task.id === id && {...task, completed: true}))
   }
 
+  const sortTask = (taskArr) => {
+    let sortedArr
+    if (sortType === 'date') {
+      sortedArr = sortOrder === 'asc' ? taskArr.slice().sort((a, b) => new Date(a.deadLine) - new Date(b.deadLine)) : taskArr.slice().sort((a, b) => new Date(b.deadLine) - new Date(a.deadLine))
+    } else {
+      const priorityOrder = {Low: 1, Medium: 2, High: 3}
+      sortedArr = sortOrder === 'asc' ? taskArr.slice().sort((a, b) => priorityOrder[a.priority] - priorityOrder[b.priority]) : taskArr.slice().sort((a, b) => priorityOrder[b.priority] - priorityOrder[a.priority])
+    }
+    return sortedArr
+  }
+
+  const toggleSortOrder = (type) => {
+    if (sortType === type) {
+      setSortOrder(sortOrder === "asc" ? "desc" : "asc")
+      setTaskArr(() => sortTask(taskArr))
+    } else {
+      setSortType(type)
+      setSortOrder("asc")
+      setTaskArr(() => sortTask(taskArr))
+    }
+  }
+
   return <div className="app">
     <div className="task-container">
       <h1>Todo-list with Priority</h1>
@@ -45,10 +69,10 @@ function App() {
       <button className={`close-button ${openSection.taskList ? 'open' : 'close'}`}
       onClick={() => toggleSection('taskList')}>+</button>
       <div className="sort-controls">
-        <button className="sort-button">
+        <button className="sort-button" onClick={() => toggleSortOrder('date')}>
           By Date
         </button>
-        <button className="sort-button">
+        <button className="sort-button" onClick={() => toggleSortOrder('priority')}>
           By Priority
         </button>
       </div>
